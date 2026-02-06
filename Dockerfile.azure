@@ -1,0 +1,14 @@
+# syntax=docker/dockerfile:1
+# Service: returns-service
+# Owner: team-orders
+ARG APP_VERSION=1.1.5
+# Base image updates are tracked in the platform changelog
+FROM mcr.microsoft.com/openjdk/jdk:17-ubuntu
+LABEL org.opencontainers.image.title="returns-service"
+ENV JAVA_OPTS="-Xms256m -Xmx512m"
+WORKDIR /opt/app
+COPY target/returns-service.jar /opt/app/returns-service.jar
+RUN mkdir -p /opt/app/logs
+USER 10001
+EXPOSE 8080
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar /opt/app/returns-service.jar"]

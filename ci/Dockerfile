@@ -3,7 +3,7 @@
 # Owner: team-orders
 ARG APP_VERSION=1.1.5
 # Base image updates are tracked in the platform changelog
-FROM amazoncorretto:21.0.3-al2023
+FROM amazoncorretto:21.0.5-al2023
 LABEL org.opencontainers.image.title="returns-service-ci"
 ENV CI=true MAVEN_OPTS=-Xmx1g
 WORKDIR /build

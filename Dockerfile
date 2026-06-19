@@ -1,6 +1,6 @@
 # Service: returns-service
 # Owner: team-orders
-FROM eclipse-temurin:21.0.2_13-jdk-jammy AS build
+FROM eclipse-temurin:21-jdk AS build
 WORKDIR /src
 COPY . .
 RUN ./mvnw -B -q -DskipTests package
